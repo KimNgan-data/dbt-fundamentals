@@ -1,9 +1,14 @@
 name: Update learning progress
 
-# Two ways to update progress:
-#   1. Actions tab > "Update learning progress" > Run workflow  (a small form: module, status, note)
-#   2. Edit progress.yml (or LEARNING_LOG.md) and push to main
+# Progress is updated in three ways:
+#   1. Automatically from pull requests on module branches (module-NN-<name>):
+#        PR opened  -> module NN marked "doing"
+#        PR merged  -> module NN marked "done" (the log links to the PR)
+#   2. Actions tab > "Update learning progress" > Run workflow (module, status, note)
+#   3. Editing progress.yml (or notes/, LEARNING_LOG.md) and pushing to main
 on:
+  pull_request:
+    types: [opened, reopened, closed]
   workflow_dispatch:
     inputs:
       module:
@@ -38,6 +43,7 @@ on:
     paths:
       - progress.yml
       - LEARNING_LOG.md
+      - notes/**
       - scripts/update_progress.py
 
 permissions:
@@ -49,11 +55,18 @@ concurrency:
 
 jobs:
   update:
+    # For pull requests: only module branches, and on "closed" only when actually merged.
+    if: >-
+      github.event_name != 'pull_request' ||
+      (startsWith(github.head_ref, 'module-') &&
+       (github.event.action != 'closed' || github.event.pull_request.merged))
     runs-on: ubuntu-latest
     outputs:
       changed: ${{ steps.commit.outputs.changed }}
     steps:
       - uses: actions/checkout@v6
+        with:
+          ref: main # progress always lives on main, whatever triggered the run
 
       - uses: actions/setup-python@v6
         with:
@@ -65,23 +78,40 @@ jobs:
       - name: Update progress.yml, LEARNING_LOG.md and README.md
         env:
           EVENT: ${{ github.event_name }}
+          ACTION: ${{ github.event.action }}
           MODULE: ${{ inputs.module }}
           STATUS: ${{ inputs.status }}
           NOTE: ${{ inputs.note }}
+          HEAD_REF: ${{ github.head_ref }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
         run: |
-          if [ "$EVENT" = "workflow_dispatch" ]; then
-            module_id="${MODULE%% *}"              # "04 Models" -> "04"
-            python scripts/update_progress.py --module "$((10#$module_id))" --status "$STATUS" --note "$NOTE"
-          else
-            python scripts/update_progress.py
-          fi
+          case "$EVENT" in
+            workflow_dispatch)
+              module_id="$((10#${MODULE%% *}))"         # "04 Models" -> 4
+              python scripts/update_progress.py --module "$module_id" --status "$STATUS" --note "$NOTE"
+              echo "COMMIT_MSG=docs(progress): module ${module_id} -> ${STATUS}" >> "$GITHUB_ENV"
+              ;;
+            pull_request)
+              if [[ ! "$HEAD_REF" =~ ^module-0*([0-9]+) ]]; then
+                echo "Branch $HEAD_REF is not a module branch, nothing to do."
+                exit 0
+              fi
+              module_id="${BASH_REMATCH[1]}"            # "module-04-models" -> 4
+              if [ "$ACTION" = "closed" ]; then status="done"; verb="Merged"; else status="doing"; verb="Started in"; fi
+              python scripts/update_progress.py --module "$module_id" --status "$status" \
+                --note "$verb [PR #$PR_NUMBER]($PR_URL): $PR_TITLE"
+              echo "COMMIT_MSG=docs(progress): module ${module_id} -> ${status} (PR #${PR_NUMBER})" >> "$GITHUB_ENV"
+              ;;
+            *)
+              python scripts/update_progress.py
+              echo "COMMIT_MSG=docs(progress): regenerate progress section" >> "$GITHUB_ENV"
+              ;;
+          esac
 
       - name: Commit and push
         id: commit
-        env:
-          EVENT: ${{ github.event_name }}
-          MODULE: ${{ inputs.module }}
-          STATUS: ${{ inputs.status }}
         run: |
           if [ -z "$(git status --porcelain -- progress.yml LEARNING_LOG.md README.md)" ]; then
             echo "Nothing to commit."
@@ -91,12 +121,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add progress.yml LEARNING_LOG.md README.md
-          if [ "$EVENT" = "workflow_dispatch" ]; then
-            msg="docs(progress): module ${MODULE} -> ${STATUS}"
-          else
-            msg="docs(progress): regenerate progress section"
-          fi
-          git commit -m "$msg"
+          git commit -m "$COMMIT_MSG"
           git pull --rebase
           git push
           echo "changed=true" >> "$GITHUB_OUTPUT"

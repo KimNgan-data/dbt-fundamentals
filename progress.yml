@@ -1,12 +1,14 @@
 # Learning progress for the dbt Fundamentals (VS Code) course.
 # This file is the single source of truth: the README progress section is generated from it.
 #
-# Update it in one of two ways:
-#   1. GitHub > Actions > "Update learning progress" > Run workflow (pick module + status), or
-#   2. edit `status` below and push to main.
+# It is updated automatically:
+#   - opening a pull request from a branch named module-NN-<name> marks module NN as "doing"
+#   - merging that pull request marks it "done"
+# You can also use GitHub > Actions > "Update learning progress" > Run workflow,
+# or edit `status` below and push to main.
 #
 # status: todo | doing | done
-# notes:  optional path to your notes for that module, e.g. notes/04-models.md
+# notes:  optional; by default notes/NN-*.md is linked automatically
 
 course:
   name: dbt Fundamentals (VS Code)
