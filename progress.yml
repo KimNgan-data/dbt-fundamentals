@@ -29,8 +29,8 @@ modules:
   - id: 2
     title: Analytics Development Lifecycle
     minutes: 30
-    status: todo
-    completed:
+    status: done
+    completed: 2026-12-17
     notes:
   - id: 3
     title: Set Up dbt
