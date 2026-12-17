@@ -146,12 +146,19 @@ def badge_color(percent: int) -> str:
     return "orange"
 
 
-def module_title(module: dict) -> str:
-    title = str(module["title"])
+def notes_path(module: dict) -> str | None:
+    """Explicit `notes:` from progress.yml, else the first notes/NN-*.md file for the module."""
     notes = module.get("notes")
     if notes and (ROOT / str(notes)).exists():
-        return f"[{title}]({notes})"
-    return title
+        return str(notes)
+    matches = sorted((ROOT / "notes").glob(f"{int(module['id']):02d}-*.md"))
+    return matches[0].relative_to(ROOT).as_posix() if matches else None
+
+
+def module_title(module: dict) -> str:
+    title = str(module["title"])
+    notes = notes_path(module)
+    return f"[{title}]({notes})" if notes else title
 
 
 def render(data: dict, day: dt.date) -> str:
