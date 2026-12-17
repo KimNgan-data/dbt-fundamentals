@@ -19,6 +19,19 @@
 - **Documentation** – model and column descriptions, `dbt docs` lineage graph
 - **Deployment** – running the project in a production environment
 
+## 🔀 How I work
+
+Every course module is built on its own branch and merged through a pull request, the same way changes ship in an analytics team:
+
+1. Branch off an up-to-date `main`: `git checkout -b module-NN-<topic>`
+2. Build the models, sources or tests, run `dbtf build`, and commit in small steps
+3. Open a pull request (as a draft while I'm still working on it) describing what I learned, what I built and how I tested it
+4. Merge when the module is done
+
+Opening the pull request marks the module as *in progress* and merging it marks it *done*: the progress table below updates itself through GitHub Actions.
+
+📂 [Study notes per module](notes/) · 🔍 [All module pull requests](https://github.com/KimNgan-data/dbt-fundamentals/pulls?q=is%3Apr)
+
 <!--
   Fill this in as you go, e.g.:
   ## 🗂️ Project structure
