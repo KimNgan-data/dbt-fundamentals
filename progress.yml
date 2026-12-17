@@ -41,7 +41,7 @@ modules:
   - id: 4
     title: Models
     minutes: 60
-    status: todo
+    status: doing
     completed:
     notes:
   - id: 5

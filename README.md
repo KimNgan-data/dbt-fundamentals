@@ -58,7 +58,7 @@ Opening the pull request marks the module as *in progress* and merging it marks 
 | 01 | Welcome to dbt Fundamentals | 5 min | ✅ Done | 2026-12-17 |
 | 02 | Analytics Development Lifecycle | 30 min | ✅ Done | 2026-12-17 |
 | 03 | [Set Up dbt](notes/03-set-up-dbt.md) | 60 min | ✅ Done | 2026-12-17 |
-| 04 | Models | 60 min | ⬜ To do | – |
+| 04 | Models | 60 min | 🟨 In progress | – |
 | 05 | Sources | 60 min | ⬜ To do | – |
 | 06 | Data Tests | 60 min | ⬜ To do | – |
 | 07 | Documentation | 40 min | ⬜ To do | – |
@@ -67,6 +67,7 @@ Opening the pull request marks the module as *in progress* and merging it marks 
 
 **Recent activity** ([full log](LEARNING_LOG.md))
 
+- **2026-12-17** · Module 04 — Models · 🟨 In progress — Started in [PR #3](https://github.com/KimNgan-data/dbt-fundamentals/pull/3): Module 04 · Models
 - **2026-12-17** · Module 03 — Set Up dbt · ✅ Done — Merged [PR #2](https://github.com/KimNgan-data/dbt-fundamentals/pull/2): Module 03 · Set Up dbt
 - **2026-12-17** · Module 03 — Set Up dbt · 🟨 In progress — Started in [PR #2](https://github.com/KimNgan-data/dbt-fundamentals/pull/2): Module 03 · Set Up dbt
 - **2026-12-17** · Module 02 — Analytics Development Lifecycle · ✅ Done
