@@ -47,15 +47,15 @@ Opening the pull request marks the module as *in progress* and merging it marks 
 <!-- PROGRESS:START -->
 ## 📈 Course progress
 
-![Progress](https://img.shields.io/badge/progress-0%25-orange?style=flat-square) ![Modules](https://img.shields.io/badge/modules-0%2F9-blue?style=flat-square)
+![Progress](https://img.shields.io/badge/progress-1%25-orange?style=flat-square) ![Modules](https://img.shields.io/badge/modules-1%2F9-blue?style=flat-square)
 
-`░░░░░░░░░░░░░░░░░░░░` **0%** · 0/9 modules · 0/330 min
+`░░░░░░░░░░░░░░░░░░░░` **1%** · 1/9 modules · 5/330 min
 
-📘 [dbt Fundamentals (VS Code)](https://learn.getdbt.com/learn/course/dbt-fundamentals-vs-code/) · 🎯 Target 2026-12-23
+📘 [dbt Fundamentals (VS Code)](https://learn.getdbt.com/learn/course/dbt-fundamentals-vs-code/) · 🚀 Started 2026-12-17 · 🎯 Target 2026-12-23
 
 | # | Module | Time | Status | Completed |
 |:-:|---|:-:|:-:|:-:|
-| 01 | Welcome to dbt Fundamentals | 5 min | ⬜ To do | – |
+| 01 | Welcome to dbt Fundamentals | 5 min | ✅ Done | 2026-12-17 |
 | 02 | Analytics Development Lifecycle | 30 min | ⬜ To do | – |
 | 03 | Set Up dbt | 60 min | ⬜ To do | – |
 | 04 | Models | 60 min | ⬜ To do | – |
@@ -64,6 +64,10 @@ Opening the pull request marks the module as *in progress* and merging it marks 
 | 07 | Documentation | 40 min | ⬜ To do | – |
 | 08 | Deployment | 10 min | ⬜ To do | – |
 | 09 | Survey and Next Steps | 5 min | ⬜ To do | – |
+
+**Recent activity** ([full log](LEARNING_LOG.md))
+
+- **2026-12-17** · Module 01 — Welcome to dbt Fundamentals · ✅ Done
 
 <sub>🤖 Auto-updated by GitHub Actions · last change 2026-12-17</sub>
 <!-- PROGRESS:END -->
