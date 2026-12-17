@@ -1,0 +1,74 @@
+# Learning progress for the dbt Fundamentals (VS Code) course.
+# This file is the single source of truth: the README progress section is generated from it.
+#
+# Update it in one of two ways:
+#   1. GitHub > Actions > "Update learning progress" > Run workflow (pick module + status), or
+#   2. edit `status` below and push to main.
+#
+# status: todo | doing | done
+# notes:  optional path to your notes for that module, e.g. notes/04-models.md
+
+course:
+  name: dbt Fundamentals (VS Code)
+  provider: dbt Labs
+  url: https://learn.getdbt.com/learn/course/dbt-fundamentals-vs-code/
+  started:
+  target: 2026-12-23
+  certificate:
+  timezone: Asia/Ho_Chi_Minh
+
+modules:
+  - id: 1
+    title: Welcome to dbt Fundamentals
+    minutes: 5
+    status: todo
+    completed:
+    notes:
+  - id: 2
+    title: Analytics Development Lifecycle
+    minutes: 30
+    status: todo
+    completed:
+    notes:
+  - id: 3
+    title: Set Up dbt
+    minutes: 60
+    status: todo
+    completed:
+    notes:
+  - id: 4
+    title: Models
+    minutes: 60
+    status: todo
+    completed:
+    notes:
+  - id: 5
+    title: Sources
+    minutes: 60
+    status: todo
+    completed:
+    notes:
+  - id: 6
+    title: Data Tests
+    minutes: 60
+    status: todo
+    completed:
+    notes:
+  - id: 7
+    title: Documentation
+    minutes: 40
+    status: todo
+    completed:
+    notes:
+  - id: 8
+    title: Deployment
+    minutes: 10
+    status: todo
+    completed:
+    notes:
+  - id: 9
+    title: Survey and Next Steps
+    minutes: 5
+    status: todo
+    completed:
+    notes:

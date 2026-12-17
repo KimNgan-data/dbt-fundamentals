@@ -1,1 +1,56 @@
-# dbt-fundamentals
+<h1 align="center">dbt Fundamentals · Learning Project</h1>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/dbt-FF694B?style=flat-square&logo=dbt&logoColor=white" alt="dbt">
+  <img src="https://img.shields.io/badge/SQL-336791?style=flat-square" alt="SQL">
+  <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white" alt="GitHub Actions">
+</p>
+
+<p align="center">
+  My hands-on project for the <a href="https://learn.getdbt.com/learn/course/dbt-fundamentals-vs-code/">dbt Fundamentals (VS Code)</a> course by dbt Labs:
+  turning raw data into tested, documented models with dbt.
+</p>
+
+## 🎯 What this project covers
+
+- **Sources** – declaring raw tables and checking their freshness
+- **Models** – staging and mart layers built with `ref()` and a clear DAG
+- **Data tests** – generic (`unique`, `not_null`, `relationships`, `accepted_values`) and singular tests
+- **Documentation** – model and column descriptions, `dbt docs` lineage graph
+- **Deployment** – running the project in a production environment
+
+<!--
+  Fill this in as you go, e.g.:
+  ## 🗂️ Project structure
+  models/
+    staging/      stg_* models, one per source table
+    marts/        fct_* and dim_* models used for analysis
+  ## ▶️ How to run
+  dbt deps && dbt build
+  ## 💡 Key learnings
+  - ...
+-->
+
+<!-- PROGRESS:START -->
+## 📈 Course progress
+
+![Progress](https://img.shields.io/badge/progress-0%25-orange?style=flat-square) ![Modules](https://img.shields.io/badge/modules-0%2F9-blue?style=flat-square)
+
+`░░░░░░░░░░░░░░░░░░░░` **0%** · 0/9 modules · 0/330 min
+
+📘 [dbt Fundamentals (VS Code)](https://learn.getdbt.com/learn/course/dbt-fundamentals-vs-code/) · 🎯 Target 2026-12-23
+
+| # | Module | Time | Status | Completed |
+|:-:|---|:-:|:-:|:-:|
+| 01 | Welcome to dbt Fundamentals | 5 min | ⬜ To do | – |
+| 02 | Analytics Development Lifecycle | 30 min | ⬜ To do | – |
+| 03 | Set Up dbt | 60 min | ⬜ To do | – |
+| 04 | Models | 60 min | ⬜ To do | – |
+| 05 | Sources | 60 min | ⬜ To do | – |
+| 06 | Data Tests | 60 min | ⬜ To do | – |
+| 07 | Documentation | 40 min | ⬜ To do | – |
+| 08 | Deployment | 10 min | ⬜ To do | – |
+| 09 | Survey and Next Steps | 5 min | ⬜ To do | – |
+
+<sub>🤖 Auto-updated by GitHub Actions · last change 2026-12-17</sub>
+<!-- PROGRESS:END -->
