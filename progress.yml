@@ -35,8 +35,8 @@ modules:
   - id: 3
     title: Set Up dbt
     minutes: 60
-    status: doing
-    completed:
+    status: done
+    completed: 2026-12-17
     notes:
   - id: 4
     title: Models

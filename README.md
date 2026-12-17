@@ -47,9 +47,9 @@ Opening the pull request marks the module as *in progress* and merging it marks 
 <!-- PROGRESS:START -->
 ## 📈 Course progress
 
-![Progress](https://img.shields.io/badge/progress-10%25-orange?style=flat-square) ![Modules](https://img.shields.io/badge/modules-2%2F9-blue?style=flat-square)
+![Progress](https://img.shields.io/badge/progress-28%25-orange?style=flat-square) ![Modules](https://img.shields.io/badge/modules-3%2F9-blue?style=flat-square)
 
-`██░░░░░░░░░░░░░░░░░░` **10%** · 2/9 modules · 35/330 min
+`██████░░░░░░░░░░░░░░` **28%** · 3/9 modules · 95/330 min
 
 📘 [dbt Fundamentals (VS Code)](https://learn.getdbt.com/learn/course/dbt-fundamentals-vs-code/) · 🚀 Started 2026-12-17 · 🎯 Target 2026-12-23
 
@@ -57,7 +57,7 @@ Opening the pull request marks the module as *in progress* and merging it marks 
 |:-:|---|:-:|:-:|:-:|
 | 01 | Welcome to dbt Fundamentals | 5 min | ✅ Done | 2026-12-17 |
 | 02 | Analytics Development Lifecycle | 30 min | ✅ Done | 2026-12-17 |
-| 03 | Set Up dbt | 60 min | 🟨 In progress | – |
+| 03 | [Set Up dbt](notes/03-set-up-dbt.md) | 60 min | ✅ Done | 2026-12-17 |
 | 04 | Models | 60 min | ⬜ To do | – |
 | 05 | Sources | 60 min | ⬜ To do | – |
 | 06 | Data Tests | 60 min | ⬜ To do | – |
@@ -67,6 +67,7 @@ Opening the pull request marks the module as *in progress* and merging it marks 
 
 **Recent activity** ([full log](LEARNING_LOG.md))
 
+- **2026-12-17** · Module 03 — Set Up dbt · ✅ Done — Merged [PR #2](https://github.com/KimNgan-data/dbt-fundamentals/pull/2): Module 03 · Set Up dbt
 - **2026-12-17** · Module 03 — Set Up dbt · 🟨 In progress — Started in [PR #2](https://github.com/KimNgan-data/dbt-fundamentals/pull/2): Module 03 · Set Up dbt
 - **2026-12-17** · Module 02 — Analytics Development Lifecycle · ✅ Done
 - **2026-12-17** · Module 01 — Welcome to dbt Fundamentals · ✅ Done
