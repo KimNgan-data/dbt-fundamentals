@@ -1,3 +1,4 @@
+{{config (materialized='table')}}
 with customers as (
     select
         id as customer_id,
@@ -37,4 +38,4 @@ final as (
     left join customer_orders using (customer_id)
 )
 
-select * from final
+select * from final 
