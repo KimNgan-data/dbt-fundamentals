@@ -35,7 +35,7 @@ modules:
   - id: 3
     title: Set Up dbt
     minutes: 60
-    status: todo
+    status: doing
     completed:
     notes:
   - id: 4
