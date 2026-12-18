@@ -8,3 +8,4 @@ Short notes written after each study session, newest at the bottom.
 - **2026-12-17** · Module 03 — Set Up dbt · ✅ Done — Merged [PR #2](https://github.com/KimNgan-data/dbt-fundamentals/pull/2): Module 03 · Set Up dbt
 - **2026-12-17** · Module 04 — Models · 🟨 In progress — Started in [PR #3](https://github.com/KimNgan-data/dbt-fundamentals/pull/3): Module 04 · Models
 - **2026-12-18** · Module 04 — Models · ✅ Done — Merged [PR #3](https://github.com/KimNgan-data/dbt-fundamentals/pull/3): Module 04 · Models
+- **2026-12-18** · Module 05 — Sources · 🟨 In progress — Started in [PR #4](https://github.com/KimNgan-data/dbt-fundamentals/pull/4): Module 05 · sources

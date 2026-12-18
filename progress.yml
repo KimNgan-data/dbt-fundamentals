@@ -47,7 +47,7 @@ modules:
   - id: 5
     title: Sources
     minutes: 60
-    status: todo
+    status: doing
     completed:
     notes:
   - id: 6
