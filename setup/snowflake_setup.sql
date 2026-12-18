@@ -44,7 +44,7 @@ create or replace table raw.jaffle_shop.orders (
     user_id integer,
     order_date date,
     status varchar,
-    _etl_loaded_at timestamp default current_timestamp
+    _etl_loaded_at timestamp_tz default current_timestamp
 );
 
 copy into raw.jaffle_shop.orders (id, user_id, order_date, status)
@@ -61,7 +61,7 @@ create or replace table raw.stripe.payment (
     status varchar,
     amount integer,
     created date,
-    _batched_at timestamp default current_timestamp
+    _batched_at timestamp_tz default current_timestamp
 );
 
 copy into raw.stripe.payment (id, orderid, paymentmethod, status, amount, created)
