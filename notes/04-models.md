@@ -4,7 +4,8 @@
 
 ## ✅ Done so far
 
-### My first model: [`models/customers.sql`](../models/customers.sql)
+### From one model to staging + marts: [`dim_customers.sql`](../models/marts/marketing/dim_customers.sql)
+My first model 'customers.sql' was split into 2 staging models and 'dim_customers'.
 
 A model is a `select` statement saved as a `.sql` file. dbt turns it into a view or a table in Snowflake.
 The model is written as a chain of CTEs, so each step can be previewed on its own:
@@ -49,10 +50,10 @@ models/
 
 ## 📝 To do before merging this branch
 
-- [ ] `stg_jaffle_shop__customers.sql`
-- [ ] `stg_jaffle_shop__orders.sql`
-- [ ] `dim_customers.sql` in `marts/marketing`, selecting from staging models with `{{ ref('...') }}` instead of hard-coded `raw.` tables
-- [ ] Check the lineage graph (DAG) in the dbt extension
-- [ ] Set default materializations per folder in `dbt_project.yml` (staging → view, marts → table)
-- [ ] `dbtf build` passes, objects checked in Snowflake
-- [ ] Update these notes (and the Module 04 row in [notes/README.md](README.md)), mark the pull request *Ready for review*, and merge it
+- [X] `stg_jaffle_shop__customers.sql`
+- [X] `stg_jaffle_shop__orders.sql`
+- [X] `dim_customers.sql` in `marts/marketing`, selecting from staging models with `{{ ref('...') }}` instead of hard-coded `raw.` tables
+- [X] Check the lineage graph (DAG) in the dbt extension
+- [X] Set default materializations per folder in `dbt_project.yml` (staging → view, marts → table)
+- [X] `dbtf build` passes, objects checked in Snowflake
+- [X] Update these notes (and the Module 04 row in [notes/README.md](README.md)), mark the pull request *Ready for review*, and merge it
