@@ -47,8 +47,8 @@ modules:
   - id: 5
     title: Sources
     minutes: 60
-    status: todo
-    completed:
+    status: done
+    completed: 2026-12-18
     notes:
   - id: 6
     title: Data Tests
