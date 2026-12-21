@@ -59,7 +59,7 @@ modules:
   - id: 7
     title: Documentation
     minutes: 40
-    status: todo
+    status: doing
     completed:
     notes:
   - id: 8
