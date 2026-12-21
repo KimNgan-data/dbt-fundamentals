@@ -1,6 +1,6 @@
 # Module 04 · Models
 
-> 🟨 In progress on branch `module-04-models`
+> Done on branch `module-04-models`
 
 ## ✅ Done so far
 
