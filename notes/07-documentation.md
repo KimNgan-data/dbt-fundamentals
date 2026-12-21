@@ -15,6 +15,3 @@
 
 ## Checks
 - `dbtf build`: no YAML errors, all models and tests succeeded
-
-## Gotcha: quotes in doc()
-- None this time <!-- Write the error and how you fixed it, or delete this section -->
