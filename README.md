@@ -60,7 +60,7 @@ Opening the pull request marks the module as *in progress* and merging it marks 
 | 03 | [Set Up dbt](notes/03-set-up-dbt.md) | 60 min | ✅ Done | 2026-12-17 |
 | 04 | [Models](notes/04-models.md) | 60 min | ✅ Done | 2026-12-18 |
 | 05 | [Sources](notes/05-sources.md) | 60 min | ✅ Done | 2026-12-18 |
-| 06 | Data Tests | 60 min | 🟨 In progress | – |
+| 06 | [Data Tests](notes/06-data-tests.md) | 60 min | 🟨 In progress | – |
 | 07 | Documentation | 40 min | ⬜ To do | – |
 | 08 | Deployment | 10 min | ⬜ To do | – |
 
