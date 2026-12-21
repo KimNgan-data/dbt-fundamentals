@@ -35,7 +35,7 @@ The model is written as a chain of CTEs, so each step can be previewed on its ow
 - Switching between them needs no manual cleanup: dbt drops the old object and creates the new one.
   Verified in Snowflake: `CUSTOMERS` changed from view to table and back
 
-## 🚧 Working on now: modular models
+## What I built
 
 Split the single model into layers so logic is reusable and the lineage graph (DAG) is clear:
 
@@ -48,7 +48,7 @@ models/
     └── dim_customers.sql                ← business logic, built from staging models with {{ ref() }}
 ```
 
-## 📝 To do before merging this branch
+## 📝 What I tested
 
 - [X] `stg_jaffle_shop__customers.sql`
 - [X] `stg_jaffle_shop__orders.sql`
