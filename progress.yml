@@ -68,9 +68,3 @@ modules:
     status: todo
     completed:
     notes:
-  - id: 9
-    title: Survey and Next Steps
-    minutes: 5
-    status: todo
-    completed:
-    notes:
