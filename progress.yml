@@ -65,6 +65,6 @@ modules:
   - id: 8
     title: Deployment
     minutes: 10
-    status: doing
-    completed:
+    status: done
+    completed: 2026-12-21
     notes:

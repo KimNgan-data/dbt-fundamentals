@@ -16,3 +16,4 @@ Short notes written after each study session, newest at the bottom.
 - **2026-12-21** · Module 07 — Documentation · 🟨 In progress — Started in [PR #8](https://github.com/KimNgan-data/dbt-fundamentals/pull/8): Module 07 documentation
 - **2026-12-21** · Module 07 — Documentation · ✅ Done — Merged [PR #8](https://github.com/KimNgan-data/dbt-fundamentals/pull/8): Module 07 documentation
 - **2026-12-21** · Module 08 — Deployment · 🟨 In progress — Started in [PR #9](https://github.com/KimNgan-data/dbt-fundamentals/pull/9): docs: add module 08 deployment
+- **2026-12-21** · Module 08 — Deployment · ✅ Done — Merged [PR #9](https://github.com/KimNgan-data/dbt-fundamentals/pull/9): docs: add module 08 deployment
