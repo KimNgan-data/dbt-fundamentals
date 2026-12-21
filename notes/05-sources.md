@@ -1,6 +1,6 @@
 # Module 05 . Sources
 
-> Done on branch 'module-05-Sources'
+> Done on branch `module-05-Sources`
 
 ## What I build
 - 'models/staging/jaffle_shop/_src_jaffle_shop.yml': source 'jaffle_shop'('customers','orders') in database 'raw'.
