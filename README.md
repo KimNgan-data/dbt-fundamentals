@@ -47,9 +47,9 @@ Opening the pull request marks the module as *in progress* and merging it marks 
 <!-- PROGRESS:START -->
 ## 📈 Course progress
 
-![Progress](https://img.shields.io/badge/progress-65%25-yellow?style=flat-square) ![Modules](https://img.shields.io/badge/modules-5%2F9-blue?style=flat-square)
+![Progress](https://img.shields.io/badge/progress-66%25-yellow?style=flat-square) ![Modules](https://img.shields.io/badge/modules-5%2F8-blue?style=flat-square)
 
-`█████████████░░░░░░░` **65%** · 5/9 modules · 215/330 min
+`█████████████░░░░░░░` **66%** · 5/8 modules · 215/325 min
 
 📘 [dbt Fundamentals (VS Code)](https://learn.getdbt.com/learn/course/dbt-fundamentals-vs-code/) · 🚀 Started 2026-12-17 · 🎯 Target 2026-12-23
 
@@ -63,7 +63,6 @@ Opening the pull request marks the module as *in progress* and merging it marks 
 | 06 | Data Tests | 60 min | ⬜ To do | – |
 | 07 | Documentation | 40 min | ⬜ To do | – |
 | 08 | Deployment | 10 min | ⬜ To do | – |
-| 09 | Survey and Next Steps | 5 min | ⬜ To do | – |
 
 **Recent activity** ([full log](LEARNING_LOG.md))
 
@@ -73,5 +72,5 @@ Opening the pull request marks the module as *in progress* and merging it marks 
 - **2026-12-18** · Module 04 — Models · ✅ Done — Merged [PR #3](https://github.com/KimNgan-data/dbt-fundamentals/pull/3): Module 04 · Models
 - **2026-12-17** · Module 04 — Models · 🟨 In progress — Started in [PR #3](https://github.com/KimNgan-data/dbt-fundamentals/pull/3): Module 04 · Models
 
-<sub>🤖 Auto-updated by GitHub Actions · last change 2026-12-18</sub>
+<sub>🤖 Auto-updated by GitHub Actions · last change 2026-12-21</sub>
 <!-- PROGRESS:END -->
