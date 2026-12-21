@@ -24,7 +24,6 @@ on:
           - "06 Data Tests"
           - "07 Documentation"
           - "08 Deployment"
-          - "09 Survey and Next Steps"
       status:
         description: "New status"
         type: choice

@@ -13,6 +13,5 @@ through a pull request, so every notes file comes with the code it describes.
 | 06 | Data Tests | `module-06-data-tests` | `unique` / `not_null` on primary keys, `accepted_values` on order status, `relationships` orders → customers, one singular test | planned |
 | 07 | Documentation | `module-07-documentation` | Model and column descriptions, doc blocks, lineage in the docs site | planned |
 | 08 | Deployment | `module-08-deployment` | Production environment and a scheduled job | planned |
-| 09 | Survey and Next Steps | – | Certificate, retrospective | planned |
 
 The progress table in the [main README](../README.md#-course-progress) updates itself when a module's pull request is opened and merged.
