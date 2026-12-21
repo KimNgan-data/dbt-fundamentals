@@ -60,17 +60,17 @@ Opening the pull request marks the module as *in progress* and merging it marks 
 | 03 | [Set Up dbt](notes/03-set-up-dbt.md) | 60 min | ✅ Done | 2026-12-17 |
 | 04 | [Models](notes/04-models.md) | 60 min | ✅ Done | 2026-12-18 |
 | 05 | [Sources](notes/05-sources.md) | 60 min | ✅ Done | 2026-12-18 |
-| 06 | Data Tests | 60 min | ⬜ To do | – |
+| 06 | Data Tests | 60 min | 🟨 In progress | – |
 | 07 | Documentation | 40 min | ⬜ To do | – |
 | 08 | Deployment | 10 min | ⬜ To do | – |
 
 **Recent activity** ([full log](LEARNING_LOG.md))
 
+- **2026-12-21** · Module 06 — Data Tests · 🟨 In progress — Started in [PR #7](https://github.com/KimNgan-data/dbt-fundamentals/pull/7): Module 06 data tests
 - **2026-12-18** · Module 05 — Sources · ✅ Done — Merged [PR #5](https://github.com/KimNgan-data/dbt-fundamentals/pull/5): Module 05 · Sources (Stripe + fct_orders)
 - **2026-12-18** · Module 05 — Sources · ✅ Done — Merged [PR #4](https://github.com/KimNgan-data/dbt-fundamentals/pull/4): Module 05 · sources
 - **2026-12-18** · Module 05 — Sources · 🟨 In progress — Started in [PR #4](https://github.com/KimNgan-data/dbt-fundamentals/pull/4): Module 05 · sources
 - **2026-12-18** · Module 04 — Models · ✅ Done — Merged [PR #3](https://github.com/KimNgan-data/dbt-fundamentals/pull/3): Module 04 · Models
-- **2026-12-17** · Module 04 — Models · 🟨 In progress — Started in [PR #3](https://github.com/KimNgan-data/dbt-fundamentals/pull/3): Module 04 · Models
 
 <sub>🤖 Auto-updated by GitHub Actions · last change 2026-12-21</sub>
 <!-- PROGRESS:END -->

@@ -53,7 +53,7 @@ modules:
   - id: 6
     title: Data Tests
     minutes: 60
-    status: todo
+    status: doing
     completed:
     notes:
   - id: 7

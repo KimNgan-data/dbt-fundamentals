@@ -11,3 +11,4 @@ Short notes written after each study session, newest at the bottom.
 - **2026-12-18** · Module 05 — Sources · 🟨 In progress — Started in [PR #4](https://github.com/KimNgan-data/dbt-fundamentals/pull/4): Module 05 · sources
 - **2026-12-18** · Module 05 — Sources · ✅ Done — Merged [PR #4](https://github.com/KimNgan-data/dbt-fundamentals/pull/4): Module 05 · sources
 - **2026-12-18** · Module 05 — Sources · ✅ Done — Merged [PR #5](https://github.com/KimNgan-data/dbt-fundamentals/pull/5): Module 05 · Sources (Stripe + fct_orders)
+- **2026-12-21** · Module 06 — Data Tests · 🟨 In progress — Started in [PR #7](https://github.com/KimNgan-data/dbt-fundamentals/pull/7): Module 06 data tests
