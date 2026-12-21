@@ -14,3 +14,4 @@ Short notes written after each study session, newest at the bottom.
 - **2026-12-21** · Module 06 — Data Tests · 🟨 In progress — Started in [PR #7](https://github.com/KimNgan-data/dbt-fundamentals/pull/7): Module 06 data tests
 - **2026-12-21** · Module 06 — Data Tests · ✅ Done — Merged [PR #7](https://github.com/KimNgan-data/dbt-fundamentals/pull/7): Module 06 data tests
 - **2026-12-21** · Module 07 — Documentation · 🟨 In progress — Started in [PR #8](https://github.com/KimNgan-data/dbt-fundamentals/pull/8): Module 07 documentation
+- **2026-12-21** · Module 07 — Documentation · ✅ Done — Merged [PR #8](https://github.com/KimNgan-data/dbt-fundamentals/pull/8): Module 07 documentation

@@ -59,8 +59,8 @@ modules:
   - id: 7
     title: Documentation
     minutes: 40
-    status: doing
-    completed:
+    status: done
+    completed: 2026-12-21
     notes:
   - id: 8
     title: Deployment

@@ -47,9 +47,9 @@ Opening the pull request marks the module as *in progress* and merging it marks 
 <!-- PROGRESS:START -->
 ## 📈 Course progress
 
-![Progress](https://img.shields.io/badge/progress-84%25-green?style=flat-square) ![Modules](https://img.shields.io/badge/modules-6%2F8-blue?style=flat-square)
+![Progress](https://img.shields.io/badge/progress-96%25-green?style=flat-square) ![Modules](https://img.shields.io/badge/modules-7%2F8-blue?style=flat-square)
 
-`█████████████████░░░` **84%** · 6/8 modules · 275/325 min
+`███████████████████░` **96%** · 7/8 modules · 315/325 min
 
 📘 [dbt Fundamentals (VS Code)](https://learn.getdbt.com/learn/course/dbt-fundamentals-vs-code/) · 🚀 Started 2026-12-17 · 🎯 Target 2026-12-23
 
@@ -61,16 +61,16 @@ Opening the pull request marks the module as *in progress* and merging it marks 
 | 04 | [Models](notes/04-models.md) | 60 min | ✅ Done | 2026-12-18 |
 | 05 | [Sources](notes/05-sources.md) | 60 min | ✅ Done | 2026-12-18 |
 | 06 | [Data Tests](notes/06-data-tests.md) | 60 min | ✅ Done | 2026-12-21 |
-| 07 | Documentation | 40 min | 🟨 In progress | – |
+| 07 | [Documentation](notes/07-documentation.md) | 40 min | ✅ Done | 2026-12-21 |
 | 08 | Deployment | 10 min | ⬜ To do | – |
 
 **Recent activity** ([full log](LEARNING_LOG.md))
 
+- **2026-12-21** · Module 07 — Documentation · ✅ Done — Merged [PR #8](https://github.com/KimNgan-data/dbt-fundamentals/pull/8): Module 07 documentation
 - **2026-12-21** · Module 07 — Documentation · 🟨 In progress — Started in [PR #8](https://github.com/KimNgan-data/dbt-fundamentals/pull/8): Module 07 documentation
 - **2026-12-21** · Module 06 — Data Tests · ✅ Done — Merged [PR #7](https://github.com/KimNgan-data/dbt-fundamentals/pull/7): Module 06 data tests
 - **2026-12-21** · Module 06 — Data Tests · 🟨 In progress — Started in [PR #7](https://github.com/KimNgan-data/dbt-fundamentals/pull/7): Module 06 data tests
 - **2026-12-18** · Module 05 — Sources · ✅ Done — Merged [PR #5](https://github.com/KimNgan-data/dbt-fundamentals/pull/5): Module 05 · Sources (Stripe + fct_orders)
-- **2026-12-18** · Module 05 — Sources · ✅ Done — Merged [PR #4](https://github.com/KimNgan-data/dbt-fundamentals/pull/4): Module 05 · sources
 
 <sub>🤖 Auto-updated by GitHub Actions · last change 2026-12-21</sub>
 <!-- PROGRESS:END -->
