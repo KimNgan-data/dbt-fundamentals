@@ -17,7 +17,7 @@
 - **Models** – staging and mart layers built with `ref()` and a clear DAG
 - **Data tests** – generic (`unique`, `not_null`, `relationships`, `accepted_values`) and singular tests
 - **Documentation** – model and column descriptions, `dbt docs` lineage graph
-- **Deployment** – running the project in a production environment
+- - **Documentation** – model and column descriptions, and a reusable doc block
 
 ## 🔀 How I work
 
@@ -32,17 +32,55 @@ Opening the pull request marks the module as *in progress* and merging it marks 
 
 📂 [Study notes per module](notes/) · 🔍 [All module pull requests](https://github.com/KimNgan-data/dbt-fundamentals/pulls?q=is%3Apr)
 
-<!--
-  Fill this in as you go, e.g.:
-  ## 🗂️ Project structure
-  models/
-    staging/      stg_* models, one per source table
-    marts/        fct_* and dim_* models used for analysis
-  ## ▶️ How to run
-  dbt deps && dbt build
-  ## 💡 Key learnings
-  - ...
--->
+## 🗂️ Project structure
+
+```
+models/
+├── staging/
+│   ├── jaffle_shop/
+│   │   ├── _src_jaffle_shop.yml        # source, freshness, source tests
+│   │   ├── _stg_jaffle_shop.yml        # model tests and descriptions
+│   │   ├── jaffle_shop_docs.md         # doc block: order_status
+│   │   ├── stg_jaffle_shop__customers.sql
+│   │   └── stg_jaffle_shop__orders.sql
+│   └── stripe/
+│       ├── _src_stripe.yml
+│       └── stg_stripe__payments.sql
+└── marts/
+    ├── finance/fct_orders.sql
+    └── marketing/dim_customers.sql
+tests/assert_positive_total_for_payments.sql   # singular test
+setup/snowflake_setup.sql                       # loads the raw data into Snowflake
+```
+
+## 🔗 Lineage
+
+```mermaid
+flowchart LR
+  c[(jaffle_shop.customers)] --> sc[stg_jaffle_shop__customers]
+  o[(jaffle_shop.orders)] --> so[stg_jaffle_shop__orders]
+  p[(stripe.payment)] --> sp[stg_stripe__payments]
+  so --> f[fct_orders]
+  sp --> f
+  sc --> d[dim_customers]
+  f --> d
+```
+
+Staging models are views; marts are tables.
+
+## ▶️ How to run
+
+1. Run `setup/snowflake_setup.sql` in a Snowflake worksheet (Run All) to load the raw data
+2. Create `~/.dbt/profiles.yml` with a `jaffle_shop` profile; the password comes from `env_var('SNOWFLAKE_PASSWORD')`
+3. Run `dbtf debug`, `dbtf source freshness`, then `dbtf build`
+4. Production: `dbtf build --target prod` builds everything into `analytics.dbt_prod`
+
+## ✅ Results
+
+- 5 models (3 staging views, 2 mart tables); `dbtf build` passes with every test green
+- Tests: `unique` and `not_null` on keys, `accepted_values` on order status, `relationships` from orders to customers, a singular test on payments, and tests on a source
+- Freshness on `orders` and `payment`: warn after 12 hours, error after 24 hours
+- `sum(lifetime_value)` in `dim_customers` = **1672**
 
 <!-- PROGRESS:START -->
 ## 📈 Course progress
