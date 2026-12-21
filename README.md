@@ -62,7 +62,7 @@ Opening the pull request marks the module as *in progress* and merging it marks 
 | 05 | [Sources](notes/05-sources.md) | 60 min | ✅ Done | 2026-12-18 |
 | 06 | [Data Tests](notes/06-data-tests.md) | 60 min | ✅ Done | 2026-12-21 |
 | 07 | [Documentation](notes/07-documentation.md) | 40 min | ✅ Done | 2026-12-21 |
-| 08 | Deployment | 10 min | 🟨 In progress | – |
+| 08 | [Deployment](notes/08-deployment.md) | 10 min | 🟨 In progress | – |
 
 **Recent activity** ([full log](LEARNING_LOG.md))
 
