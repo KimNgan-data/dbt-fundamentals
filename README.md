@@ -11,13 +11,116 @@
   turning raw data into tested, documented models with dbt.
 </p>
 
+<p align="center">
+  <a href="#-demo-what-i-built">🎬 Demo</a> ·
+  <a href="#-what-i-learned">🧠 What I learned</a> ·
+  <a href="#-course-progress">📈 Progress</a>
+</p>
+
 ## 🎯 What this project covers
 
 - **Sources** – declaring raw tables and checking their freshness
 - **Models** – staging and mart layers built with `ref()` and a clear DAG
 - **Data tests** – generic (`unique`, `not_null`, `relationships`, `accepted_values`) and singular tests
-- **Documentation** – model and column descriptions, `dbt docs` lineage graph
-- - **Documentation** – model and column descriptions, and a reusable doc block
+- **Documentation** – model and column descriptions, and a reusable doc block
+- **Deployment** – separate dev and prod targets, the whole project built into a prod schema
+
+## 🔗 Lineage
+
+```mermaid
+flowchart LR
+  c[(jaffle_shop.customers)] --> sc[stg_jaffle_shop__customers]
+  o[(jaffle_shop.orders)] --> so[stg_jaffle_shop__orders]
+  p[(stripe.payment)] --> sp[stg_stripe__payments]
+  so --> f[fct_orders]
+  sp --> f
+  sc --> d[dim_customers]
+  f --> d
+```
+
+Staging models are views; marts are tables.
+
+## 🎬 Demo: what I built
+
+### Results at a glance
+
+| | |
+|---|---|
+| **Models** | 5: 3 staging views + 2 mart tables |
+| **Data tests** | 9 (8 generic + 1 singular), all passing in `dbtf build` |
+| **Source freshness** | `orders` and `payment`: warn after 12 hours, error after 24 hours |
+| **Environments** | dev → `analytics.dbt_tngan`, prod → `analytics.dbt_prod` |
+| **Check value** | `sum(lifetime_value)` in `dim_customers` = **1672** in both dev and prod |
+
+### From raw data to business tables
+
+| Layer | Model | One row per | What it does |
+|---|---|---|---|
+| Source | `raw.jaffle_shop.customers`, `raw.jaffle_shop.orders`, `raw.stripe.payment` | – | Data exactly as loaded from S3; dbt only reads it |
+| Staging | `stg_jaffle_shop__customers` | customer | Renames `id` → `customer_id` |
+| Staging | `stg_jaffle_shop__orders` | order | Renames `id` → `order_id`, `user_id` → `customer_id` |
+| Staging | `stg_stripe__payments` | payment | Renames columns, converts `amount` from cents to dollars |
+| Mart | `fct_orders` | order | Order amount, counting only payments with status `success` |
+| Mart | `dim_customers` | customer | First and latest order date, number of orders, lifetime value |
+
+<!-- TODO: add the 4 screenshots to the images/ folder, then delete this comment line and the closing line below
+
+### Screenshots
+
+**1. `dbtf build`: every model and test passes**
+
+![dbtf build output](images/01-dbtf-build.png)
+
+**2. Lineage graph in the dbt VS Code extension**
+
+![Lineage graph](images/02-lineage.png)
+
+**3. Objects dbt created in Snowflake (`ANALYTICS.DBT_PROD`): 3 views and 2 tables**
+
+![Snowflake objects](images/03-snowflake-objects.png)
+
+**4. Final result: top customers by lifetime value**
+
+```sql
+select customer_id, first_name, last_name, number_of_orders, lifetime_value
+from analytics.dbt_prod.dim_customers
+order by lifetime_value desc nulls last
+limit 5;
+```
+
+![dim_customers result](images/04-dim-customers.png)
+
+-->
+
+## 🧠 What I learned
+
+### Key takeaways
+
+- **dbt is the T in ELT.** Data is loaded into `RAW` first, and dbt transforms it inside the warehouse into `ANALYTICS`. Because source and target are separate, a bad model can never overwrite raw data.
+- **A model is just a `select`.** dbt writes the `create view` / `create table` around it and works out the build order from `ref()` and `source()`. With no hard-coded table names, I get the lineage graph for free and the same code runs in dev and prod.
+- **Layers keep logic in one place.** Staging models clean each source table once (rename, cast, cents → dollars); marts hold the business logic and build only on staging. If a raw column changes, only one staging model needs fixing.
+- **A test is a query that looks for bad rows.** 0 rows returned = pass. Tests write down my assumptions about the data, and `dbtf build` skips downstream models when a test fails, so bad data doesn't reach the marts.
+- **Freshness is monitoring, not a test of my code.** A stale source means the loader has stopped. It runs as a separate command and doesn't block the build.
+- **Docs live next to the code.** Descriptions sit in the same YAML files as tests, and a doc block lets me write a longer explanation once and reuse it.
+- **Same code, different targets.** Dev builds into my own schema, prod into `dbt_prod`. Credentials stay in `profiles.yml` outside the repo, and the password comes from an environment variable.
+- **Work like a team.** One branch and one pull request per module gave me small, reviewable changes and a clear history of what I built.
+
+### Problems I hit and how I fixed them
+
+| Problem | Cause | Fix | Lesson |
+|---|---|---|---|
+| Freshness said the data was ~8 hours older than it really was | `_etl_loaded_at` was `timestamp` without a time zone: Snowflake stored Los Angeles time, dbt read it as UTC | Changed the column to `timestamp_tz` (and later `payment._batched_at` too) | Always store load timestamps with a time zone |
+| The `accepted_values` test on `status` failed | The data also contains `return_pending`, which was not in my list | Previewed the compiled test SQL to see the failing rows, then added the value | A failing test can reveal data I didn't know about; the compiled SQL shows why it failed |
+| `.gitignore` had no effect (18 files waiting to be committed) | I had created it inside `analyses/` | Moved it to the project root: down to 4 files | A `.gitignore` only covers its own folder; project-wide rules go at the root |
+| `dbtf debug --target prod` failed: `account is empty` | The new `prod` block in `profiles.yml` had no `account` | Copied the whole working `dev` block, then changed only the schema and threads | Build a new target from a working one and change as little as possible |
+
+### Next steps
+
+- Run `dbtf build` automatically on every pull request (CI), so tests run before code reaches `main`
+- Add tests to the marts and the Stripe source (e.g. `fct_orders.amount` is never negative, accepted payment statuses)
+- Learn Jinja and macros, packages such as `dbt_utils`, and incremental models
+
+📂 More detail for each module: [study notes](notes/)
 
 ## 🔀 How I work
 
@@ -53,34 +156,12 @@ tests/assert_positive_total_for_payments.sql   # singular test
 setup/snowflake_setup.sql                       # loads the raw data into Snowflake
 ```
 
-## 🔗 Lineage
-
-```mermaid
-flowchart LR
-  c[(jaffle_shop.customers)] --> sc[stg_jaffle_shop__customers]
-  o[(jaffle_shop.orders)] --> so[stg_jaffle_shop__orders]
-  p[(stripe.payment)] --> sp[stg_stripe__payments]
-  so --> f[fct_orders]
-  sp --> f
-  sc --> d[dim_customers]
-  f --> d
-```
-
-Staging models are views; marts are tables.
-
 ## ▶️ How to run
 
 1. Run `setup/snowflake_setup.sql` in a Snowflake worksheet (Run All) to load the raw data
 2. Create `~/.dbt/profiles.yml` with a `jaffle_shop` profile; the password comes from `env_var('SNOWFLAKE_PASSWORD')`
 3. Run `dbtf debug`, `dbtf source freshness`, then `dbtf build`
 4. Production: `dbtf build --target prod` builds everything into `analytics.dbt_prod`
-
-## ✅ Results
-
-- 5 models (3 staging views, 2 mart tables); `dbtf build` passes with every test green
-- Tests: `unique` and `not_null` on keys, `accepted_values` on order status, `relationships` from orders to customers, a singular test on payments, and tests on a source
-- Freshness on `orders` and `payment`: warn after 12 hours, error after 24 hours
-- `sum(lifetime_value)` in `dim_customers` = **1672**
 
 <!-- PROGRESS:START -->
 ## 📈 Course progress
