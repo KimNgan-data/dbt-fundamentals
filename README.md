@@ -111,8 +111,6 @@ limit 5;
 |---|---|---|---|
 | Freshness said the data was ~8 hours older than it really was | `_etl_loaded_at` was `timestamp` without a time zone: Snowflake stored Los Angeles time, dbt read it as UTC | Changed the column to `timestamp_tz` (and later `payment._batched_at` too) | Always store load timestamps with a time zone |
 | The `accepted_values` test on `status` failed | The data also contains `return_pending`, which was not in my list | Previewed the compiled test SQL to see the failing rows, then added the value | A failing test can reveal data I didn't know about; the compiled SQL shows why it failed |
-| `.gitignore` had no effect (18 files waiting to be committed) | I had created it inside `analyses/` | Moved it to the project root: down to 4 files | A `.gitignore` only covers its own folder; project-wide rules go at the root |
-| `dbtf debug --target prod` failed: `account is empty` | The new `prod` block in `profiles.yml` had no `account` | Copied the whole working `dev` block, then changed only the schema and threads | Build a new target from a working one and change as little as possible |
 
 ### Next steps
 
