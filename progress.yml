@@ -65,6 +65,6 @@ modules:
   - id: 8
     title: Deployment
     minutes: 10
-    status: todo
+    status: doing
     completed:
     notes:
